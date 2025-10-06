@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Gantt - Proyecto Sostenible</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="project-header">
+            <h1>📊 Diagrama de Gantt - Proyecto Sostenible</h1>
+            <div class="project-info">
+                <span><strong>Duración:</strong> 212 días</span>
+                <span><strong>Inicio:</strong> 15/09/2025</span>
+                <span><strong>Fin:</strong> 14/04/2026</span>
+                <span><strong>Equipo:</strong> Grupo B10</span>
+            </div>
+        </header>
+
+        <!-- Controles de progreso -->
+        <div class="controls">
+            <h3>Control de Progreso</h3>
+            <div class="progress-controls">
+                <button onclick="showProgressModal()">📊 Actualizar Progreso</button>
+                <button onclick="resetProgress()">🔄 Reiniciar Progreso</button>
+                <button onclick="exportProgress()">💾 Exportar Progreso</button>
+            </div>
+            <div class="overall-progress">
+                <label>Progreso General del Proyecto:</label>
+                <div class="progress-bar-large">
+                    <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+                </div>
+                <span id="overallProgressText">0%</span>
+            </div>
+        </div>
+
+        <div class="gantt-container">
+            <!-- Panel de tareas -->
+            <div class="tasks-panel" id="tasksPanel">
+                <!-- Las tareas se generan con JavaScript -->
+            </div>
+
+            <!-- Panel de timeline -->
+            <div class="timeline-panel">
+                <div class="timeline-header" id="timelineHeader">
+                    <!-- Los meses se generan con JavaScript -->
+                </div>
+                <div class="timeline-grid" id="timelineGrid">
+                    <div class="gantt-bars" id="ganttBars">
+                        <!-- Las barras se generan con JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>Leyenda del Diagrama de Gantt</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="color-box level-0"></div>
+                    <span>Proyecto Principal</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box level-1"></div>
+                    <span>Fases Principales</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box level-2"></div>
+                    <span>Tareas Específicas</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box milestone"></div>
+                    <span>Hitos Importantes</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box completed"></div>
+                    <span>Completado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para actualizar progreso -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProgressModal()">&times;</span>
+            <h3>Actualizar Progreso de Tarea</h3>
+            <div id="modalTaskInfo"></div>
+            <div class="progress-input">
+                <label for="progressSlider">Progreso: <span id="progressValue">0%</span></label>
+                <input type="range" id="progressSlider" min="0" max="100" value="0" oninput="updateProgressValue(this.value)">
+            </div>
+            <div class="modal-buttons">
+                <button onclick="saveProgress()">💾 Guardar Progreso</button>
+                <button onclick="markAsCompleted()">✅ Marcar como Completado</button>
+                <button onclick="closeProgressModal()">❌ Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

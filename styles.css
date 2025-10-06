@@ -1,0 +1,478 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 95%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.project-header {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.project-header h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+.project-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.project-info span {
+    background: rgba(255,255,255,0.1);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+}
+
+/* Controles de progreso */
+.controls {
+    padding: 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.controls h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.progress-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.progress-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.progress-controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.overall-progress {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.progress-bar-large {
+    width: 300px;
+    height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    flex: 1;
+    max-width: 400px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* Contenedor principal del Gantt */
+.gantt-container {
+    display: flex;
+    height: 600px;
+    overflow: auto;
+    border: 1px solid #e0e0e0;
+}
+
+/* Panel lateral de tareas */
+.tasks-panel {
+    width: 400px;
+    min-width: 400px;
+    border-right: 2px solid #e0e0e0;
+    background: #fafafa;
+    overflow-y: auto;
+}
+
+.task-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.task-item:hover {
+    background: #f0f0f0;
+}
+
+.task-progress {
+    width: 60px;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.task-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Niveles jerárquicos */
+.level-0 {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.level-1 {
+    background: #e3f2fd;
+    font-weight: 600;
+    color: #1565c0;
+    padding-left: 20px;
+}
+
+.level-2 {
+    background: #ffffff;
+    padding-left: 40px;
+    color: #333;
+}
+
+.milestone {
+    background: linear-gradient(135deg, #ffd54f, #ffb300);
+    font-weight: bold;
+    color: #5d4037;
+    padding-left: 40px;
+}
+
+.completed {
+    background: linear-gradient(135deg, #4caf50, #66bb6a) !important;
+    color: white !important;
+}
+
+/* Panel de timeline */
+.timeline-panel {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    background: #f8f9fa;
+}
+
+/* Cabecera de timeline */
+.timeline-header {
+    height: 50px;
+    background: #495057;
+    color: white;
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.month-section {
+    flex: 1;
+    text-align: center;
+    padding: 15px 5px;
+    font-weight: bold;
+    border-right: 1px solid #6c757d;
+    background: #495057;
+    color: white;
+}
+
+/* Líneas de tiempo */
+.timeline-grid {
+    position: relative;
+    height: calc(100% - 50px);
+}
+
+.grid-line {
+    position: absolute;
+    height: 100%;
+    border-left: 1px dashed #e0e0e0;
+    top: 0;
+}
+
+.grid-line.month {
+    border-left: 2px solid #adb5bd;
+}
+
+/* Barras de Gantt */
+.gantt-bars {
+    position: relative;
+    height: 100%;
+}
+
+.gantt-bar {
+    position: absolute;
+    height: 30px;
+    border-radius: 4px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.gantt-bar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* Colores de barras por nivel */
+.gantt-bar.level-0 {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    height: 40px;
+    font-size: 0.9em;
+}
+
+.gantt-bar.level-1 {
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+}
+
+.gantt-bar.level-2 {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+}
+
+.gantt-bar.milestone {
+    background: linear-gradient(135deg, #ffa000, #ffca28);
+    width: 8px !important;
+    border-radius: 50%;
+    color: #5d4037;
+    font-size: 0.7em;
+}
+
+.gantt-bar.completed {
+    background: linear-gradient(135deg, #4caf50, #66bb6a) !important;
+}
+
+/* Progreso dentro de las barras */
+.bar-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    border-radius: 4px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    right: 15px;
+    top: 15px;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.progress-input {
+    margin: 20px 0;
+}
+
+.progress-input input {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.modal-buttons button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    flex: 1;
+    min-width: 120px;
+}
+
+.modal-buttons button:first-child {
+    background: #4caf50;
+    color: white;
+}
+
+.modal-buttons button:nth-child(2) {
+    background: #2196f3;
+    color: white;
+}
+
+.modal-buttons button:last-child {
+    background: #f44336;
+    color: white;
+}
+
+/* Leyenda */
+.legend {
+    padding: 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+.legend h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.legend-items {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.color-box.level-0 {
+    background: linear-gradient(135deg, #1a237e, #283593);
+}
+
+.color-box.level-1 {
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+}
+
+.color-box.level-2 {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+}
+
+.color-box.milestone {
+    background: linear-gradient(135deg, #ffa000, #ffca28);
+}
+
+.color-box.completed {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+}
+
+/* Tooltip */
+.tooltip {
+    position: absolute;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    pointer-events: none;
+    z-index: 1000;
+    max-width: 300px;
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gantt-container {
+        flex-direction: column;
+        height: 800px;
+    }
+    
+    .tasks-panel {
+        width: 100%;
+        min-width: 100%;
+        height: 200px;
+    }
+    
+    .timeline-panel {
+        height: 600px;
+    }
+    
+    .project-header h1 {
+        font-size: 1.4em;
+    }
+    
+    .progress-controls {
+        flex-direction: column;
+    }
+    
+    .overall-progress {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .progress-bar-large {
+        width: 100%;
+    }
+}
